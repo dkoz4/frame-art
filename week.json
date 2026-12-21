@@ -1,45 +1,9 @@
 {
  "title": "THIS WEEK'S TRAINING",
- "subtitle": "8-Week Plan · Phase 2 · Week 5   |   Dec 20 – 26",
+ "subtitle": "8-Week Plan · Phase 2 · Week 5   |   Dec 21 – 27",
  "note_right": "Compounds 8 reps · Accessories 10–12 · ~2 RIR",
  "accent_right": "Hip-friendly swaps active",
  "days": [
-  {
-   "dow": "SUN",
-   "date": "Dec 20",
-   "name": "Lower",
-   "format": "Straight sets",
-   "exercises": [
-    {
-     "name": "Belt Squat",
-     "detail": "3 × 8  ·  145 lb"
-    },
-    {
-     "name": "Seated Leg Curl",
-     "detail": "3 × 10"
-    },
-    {
-     "name": "Barbell Hip Thrust",
-     "detail": "3 × 10"
-    },
-    {
-     "name": "Leg Extension",
-     "detail": "3 × 10  ·  215 lb"
-    },
-    {
-     "name": "Plate-Loaded Standing Calf Raise",
-     "detail": "3 × 12  ·  165 lb"
-    },
-    {
-     "name": "Cable Hip Adduction",
-     "detail": "3 × 12  ·  35 lb"
-    },
-    {
-     "name": "Cable Hip Abduction",
-     "detail": "3 × 12  ·  35 lb"
-    }
-   ]
-  },
   {
    "dow": "MON",
    "date": "Dec 21",
@@ -247,6 +211,46 @@
      "name": "Tonal Standing Face Pull",
      "detail": "3 × 12  ·  50 lb",
      "tag": "D2"
+    }
+   ]
+  },
+  {
+   "dow": "SUN",
+   "date": "Dec 27",
+   "name": "Lower",
+   "format": "Straight sets",
+   "exercises": [
+    {
+     "name": "Back Squat",
+     "detail": "3 × 8  ·  195 lb"
+    },
+    {
+     "name": "Lying Hamstring Curl",
+     "detail": "3 × 10  ·  115 lb"
+    },
+    {
+     "name": "Dumbbell Hip Thrust",
+     "detail": "3 × 10  ·  105 lb"
+    },
+    {
+     "name": "Tonal Resisted Step Up",
+     "detail": "3 × 10  ·  42 lb"
+    },
+    {
+     "name": "Barbell Romanian Deadlift",
+     "detail": "3 × 8"
+    },
+    {
+     "name": "Standing Machine Calf Raise",
+     "detail": "3 × 12  ·  215 lb"
+    },
+    {
+     "name": "Cable Hip Adduction",
+     "detail": "3 × 12  ·  35 lb"
+    },
+    {
+     "name": "Cable Hip Abduction",
+     "detail": "3 × 12  ·  35 lb"
     }
    ]
   }
