@@ -1,0 +1,254 @@
+{
+ "title": "THIS WEEK'S TRAINING",
+ "subtitle": "8-Week Plan · Phase 2 · Week 5   |   Dec 20 – 26",
+ "note_right": "Compounds 8 reps · Accessories 10–12 · ~2 RIR",
+ "accent_right": "Hip-friendly swaps active",
+ "days": [
+  {
+   "dow": "SUN",
+   "date": "Dec 20",
+   "name": "Lower",
+   "format": "Straight sets",
+   "exercises": [
+    {
+     "name": "Belt Squat",
+     "detail": "3 × 8  ·  145 lb"
+    },
+    {
+     "name": "Seated Leg Curl",
+     "detail": "3 × 10"
+    },
+    {
+     "name": "Barbell Hip Thrust",
+     "detail": "3 × 10"
+    },
+    {
+     "name": "Leg Extension",
+     "detail": "3 × 10  ·  215 lb"
+    },
+    {
+     "name": "Plate-Loaded Standing Calf Raise",
+     "detail": "3 × 12  ·  165 lb"
+    },
+    {
+     "name": "Cable Hip Adduction",
+     "detail": "3 × 12  ·  35 lb"
+    },
+    {
+     "name": "Cable Hip Abduction",
+     "detail": "3 × 12  ·  35 lb"
+    }
+   ]
+  },
+  {
+   "dow": "MON",
+   "date": "Dec 21",
+   "name": "Core",
+   "format": "Circuit · 3 rounds",
+   "exercises": [
+    {
+     "name": "Dead Bug",
+     "detail": "3 × 12"
+    },
+    {
+     "name": "Superman",
+     "detail": "3 × 20"
+    },
+    {
+     "name": "Tonal Standing Pallof Press",
+     "detail": "3 × 12"
+    },
+    {
+     "name": "Tonal Lateral Bridge w/ Row",
+     "detail": "3 × 10  ·  46 lb"
+    }
+   ]
+  },
+  {
+   "dow": "TUE",
+   "date": "Dec 22",
+   "name": "Push",
+   "format": "Supersets",
+   "exercises": [
+    {
+     "name": "Dumbbell Incline Bench Press",
+     "detail": "3 × 8",
+     "tag": "A1"
+    },
+    {
+     "name": "Dumbbell Lateral Raise",
+     "detail": "3 × 12",
+     "tag": "A2"
+    },
+    {
+     "name": "Dumbbell Shoulder Press",
+     "detail": "3 × 8",
+     "tag": "B1"
+    },
+    {
+     "name": "Single Arm Overhead Cable Tricep Extension",
+     "detail": "3 × 10",
+     "tag": "B2"
+    },
+    {
+     "name": "Tonal Bench Chest Fly",
+     "detail": "3 × 12  ·  32 lb",
+     "tag": "C1"
+    },
+    {
+     "name": "Tonal Tricep Kickback",
+     "detail": "3 × 12  ·  29 lb",
+     "tag": "C2"
+    }
+   ]
+  },
+  {
+   "dow": "WED",
+   "date": "Dec 23",
+   "name": "Pull",
+   "format": "Supersets",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "detail": "3 × 8",
+     "tag": "A1"
+    },
+    {
+     "name": "Tonal Barbell Bicep Curl",
+     "detail": "3 × 10  ·  44 lb",
+     "tag": "A2"
+    },
+    {
+     "name": "Tonal Barbell Bent Over Row",
+     "detail": "3 × 8  ·  60 lb",
+     "tag": "B1"
+    },
+    {
+     "name": "Cable Hammer Curl",
+     "detail": "3 × 12",
+     "tag": "B2"
+    },
+    {
+     "name": "Tonal Barbell Straight Arm Pulldown",
+     "detail": "3 × 12  ·  28 lb",
+     "tag": "C1"
+    },
+    {
+     "name": "Barbell Shrug",
+     "detail": "3 × 10",
+     "tag": "C2"
+    }
+   ]
+  },
+  {
+   "dow": "THU",
+   "date": "Dec 24",
+   "name": "Legs",
+   "format": "Supersets",
+   "exercises": [
+    {
+     "name": "Belt Squat",
+     "detail": "3 × 8  ·  165 lb",
+     "tag": "A1"
+    },
+    {
+     "name": "Lying Hamstring Curl",
+     "detail": "3 × 10  ·  115 lb",
+     "tag": "A2"
+    },
+    {
+     "name": "Plate-Loaded Deadlift",
+     "detail": "3 × 8  ·  205 lb",
+     "tag": "B1"
+    },
+    {
+     "name": "Standing Machine Calf Raise",
+     "detail": "3 × 12  ·  215 lb",
+     "tag": "B2"
+    },
+    {
+     "name": "Leg Extension",
+     "detail": "3 × 12  ·  195 lb",
+     "tag": "C1"
+    },
+    {
+     "name": "Tonal Single Leg RDL",
+     "detail": "3 × 10  ·  31 lb",
+     "tag": "C2"
+    }
+   ]
+  },
+  {
+   "dow": "FRI",
+   "date": "Dec 25",
+   "name": "Core",
+   "format": "Circuit · 3 rounds",
+   "exercises": [
+    {
+     "name": "Rope Crunch",
+     "detail": "3 × 12  ·  65 lb"
+    },
+    {
+     "name": "Tonal Rotational Chop",
+     "detail": "3 × 12  ·  45 lb"
+    },
+    {
+     "name": "Tonal Bird Dog w/ Row",
+     "detail": "3 × 10"
+    },
+    {
+     "name": "Side Plank",
+     "detail": "3 × 60s"
+    }
+   ]
+  },
+  {
+   "dow": "SAT",
+   "date": "Dec 26",
+   "name": "Upper",
+   "format": "Supersets",
+   "exercises": [
+    {
+     "name": "Barbell Incline Bench Press",
+     "detail": "3 × 8",
+     "tag": "A1"
+    },
+    {
+     "name": "Single Arm Chest Supported Cable Row",
+     "detail": "3 × 8  ·  115 lb",
+     "tag": "A2"
+    },
+    {
+     "name": "Tonal Bench Press",
+     "detail": "3 × 8  ·  60 lb",
+     "tag": "B1"
+    },
+    {
+     "name": "Reverse Grip Pulldown",
+     "detail": "3 × 8  ·  150 lb",
+     "tag": "B2"
+    },
+    {
+     "name": "Tricep Dip",
+     "detail": "3 × 8  ·  25 lb",
+     "tag": "C1"
+    },
+    {
+     "name": "Incline Dumbbell Curl",
+     "detail": "3 × 10",
+     "tag": "C2"
+    },
+    {
+     "name": "Tonal Lateral Raise",
+     "detail": "3 × 12  ·  16 lb",
+     "tag": "D1"
+    },
+    {
+     "name": "Tonal Standing Face Pull",
+     "detail": "3 × 12  ·  50 lb",
+     "tag": "D2"
+    }
+   ]
+  }
+ ]
+}
