@@ -1,4 +1,4 @@
-"""Render one day's workout as a square, watch-friendly card (1800x1800 PNG).
+"""Render one day's workout as a watch-friendly card (PNG, 1800 px wide).
 
 Usage: python3 -I render_day.py day.json workout-day.png
 
@@ -9,7 +9,8 @@ day.json:
   "exercises": [{"tag": "A1", "name": "Belt Squat", "detail": "3 × 8  ·  165 lb"}]
 }
 "tag" is optional. Fits 1-10 exercises; an empty list draws a rest-day card.
-Text is shrunk if needed to stay inside a round watch screen's width.
+Text size is fixed and the card grows taller with more exercises; only a line
+too wide for the card is shrunk.
 """
 import json
 import sys
@@ -18,11 +19,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 day = json.load(open(sys.argv[1], encoding="utf-8"))
 out = sys.argv[2] if len(sys.argv) > 2 else "workout-day.png"
-S = 1200  # layout units
+S = 1200  # card width in layout units
 K = 1.5   # output pixels per layout unit
 # Text colors match render.py (weekly Frame TV schedule); background is pure black for the watch
 BG, TXT, MUT, ACC = (0, 0, 0), (236, 238, 241), (150, 156, 166), (232, 120, 60)
-img = Image.new("RGB", (int(S * K), int(S * K)), BG)
+TOP, STEP, SIZE = 288, 200, 84  # header height, height per exercise, text size
+ex = day.get("exercises", [])
+H = max(S, TOP + STEP * len(ex) + 20)
+img = Image.new("RGB", (int(S * K), int(H * K)), BG)
 g = ImageDraw.Draw(img)
 
 
@@ -46,19 +50,14 @@ def line(y, parts, bold, size, max_w):
 
 
 dow, _, session = day["title"].partition(" ")
-line(90, [(dow + " ", ACC), (session, TXT)], True, 108, 760)
-line(182, [(day.get("subtitle", ""), MUT)], False, 56, 900)
-ex = day.get("exercises", [])
+line(112, [(dow + " ", ACC), (session, TXT)], True, 134, 1000)
+line(226, [(day.get("subtitle", ""), MUT)], False, 70, 1080)
 if not ex:
     line(620, [("Rest day", TXT)], True, 110, 900)
-else:
-    top, bottom = 228, 1185
-    step = min((bottom - top) / len(ex), 190)
-    y = top + (bottom - top - step * len(ex)) / 2
-    size = int(min(step * 0.42, 80))
-    for e in ex:
-        tag = [(e["tag"] + "  ", ACC)] if e.get("tag") else []
-        line(y + step * 0.26, tag + [(e["name"], TXT)], True, size, 1120)
-        line(y + step * 0.71, [(e["detail"], MUT)], False, size, 1060)
-        y += step
+y = TOP + (H - 20 - TOP - STEP * len(ex)) / 2
+for e in ex:
+    tag = [(e["tag"] + " ", ACC)] if e.get("tag") else []
+    line(y + STEP * 0.26, tag + [(e["name"], TXT)], True, SIZE, 1150)
+    line(y + STEP * 0.71, [(e["detail"], MUT)], False, SIZE, 1120)
+    y += STEP
 img.save(out)
