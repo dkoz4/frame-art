@@ -20,8 +20,9 @@ day = json.load(open(sys.argv[1], encoding="utf-8"))
 out = sys.argv[2] if len(sys.argv) > 2 else "workout-day.png"
 S = 1200  # layout units
 K = 1.5   # output pixels per layout unit
-TEAL, WHITE, GOLD = "#5EEAD4", "#FFFFFF", "#FCD34D"
-img = Image.new("RGB", (int(S * K), int(S * K)), "#000000")
+# Same palette as render.py (weekly Frame TV schedule)
+BG, TXT, MUT, ACC = (18, 20, 24), (236, 238, 241), (150, 156, 166), (232, 120, 60)
+img = Image.new("RGB", (int(S * K), int(S * K)), BG)
 g = ImageDraw.Draw(img)
 
 
@@ -44,19 +45,20 @@ def line(y, parts, bold, size, max_w):
         x += g.textlength(t, font=f) / K
 
 
-line(105, [(day["title"], TEAL)], True, 92, 640)
-line(192, [(day.get("subtitle", ""), WHITE)], False, 48, 800)
+dow, _, session = day["title"].partition(" ")
+line(105, [(dow + " ", ACC), (session, TXT)], True, 92, 640)
+line(192, [(day.get("subtitle", ""), MUT)], False, 48, 800)
 ex = day.get("exercises", [])
 if not ex:
-    line(620, [("Rest day", WHITE)], True, 110, 900)
+    line(620, [("Rest day", TXT)], True, 110, 900)
 else:
     top, bottom = 250, 1150
     step = min((bottom - top) / len(ex), 190)
     y = top + (bottom - top - step * len(ex)) / 2
     size = int(min(step * 0.36, 60))
     for e in ex:
-        tag = [(e["tag"] + "  ", TEAL)] if e.get("tag") else []
-        line(y + step * 0.27, tag + [(e["name"], WHITE)], True, size, 960)
-        line(y + step * 0.70, [(e["detail"], GOLD)], False, size, 860)
+        tag = [(e["tag"] + "  ", ACC)] if e.get("tag") else []
+        line(y + step * 0.27, tag + [(e["name"], TXT)], True, size, 960)
+        line(y + step * 0.70, [(e["detail"], MUT)], False, size, 860)
         y += step
 img.save(out)
