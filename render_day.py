@@ -46,19 +46,19 @@ def line(y, parts, bold, size, max_w):
 
 
 dow, _, session = day["title"].partition(" ")
-line(105, [(dow + " ", ACC), (session, TXT)], True, 92, 640)
-line(192, [(day.get("subtitle", ""), MUT)], False, 48, 800)
+line(90, [(dow + " ", ACC), (session, TXT)], True, 108, 760)
+line(182, [(day.get("subtitle", ""), MUT)], False, 56, 900)
 ex = day.get("exercises", [])
 if not ex:
     line(620, [("Rest day", TXT)], True, 110, 900)
 else:
-    top, bottom = 250, 1150
+    top, bottom = 228, 1185
     step = min((bottom - top) / len(ex), 190)
     y = top + (bottom - top - step * len(ex)) / 2
-    size = int(min(step * 0.36, 60))
+    size = int(min(step * 0.42, 80))
     for e in ex:
         tag = [(e["tag"] + "  ", ACC)] if e.get("tag") else []
-        line(y + step * 0.27, tag + [(e["name"], TXT)], True, size, 960)
-        line(y + step * 0.70, [(e["detail"], MUT)], False, size, 860)
+        line(y + step * 0.26, tag + [(e["name"], TXT)], True, size, 1120)
+        line(y + step * 0.71, [(e["detail"], MUT)], False, size, 1060)
         y += step
 img.save(out)
