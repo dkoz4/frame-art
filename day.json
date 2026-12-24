@@ -3,10 +3,10 @@
   "subtitle": "Dec 24  ·  Supersets",
   "exercises": [
     {"tag": "A1", "name": "Belt Squat", "detail": "3 × 8  ·  165 lb"},
-    {"tag": "A2", "name": "Lying Hamstring Curl", "detail": "3 × 10  ·  115 lb"},
-    {"tag": "B1", "name": "Plate-Loaded Deadlift", "detail": "3 × 8  ·  205 lb"},
+    {"tag": "A2", "name": "Lying Ham Curl", "detail": "3 × 10  ·  115 lb"},
+    {"tag": "B1", "name": "Plate Deadlift", "detail": "3 × 8  ·  205 lb"},
     {"tag": "B2", "name": "Standing Calf Raise", "detail": "3 × 12  ·  215 lb"},
     {"tag": "C1", "name": "Leg Extension", "detail": "3 × 12  ·  195 lb"},
-    {"tag": "C2", "name": "Tonal Single Leg RDL", "detail": "3 × 10  ·  31 lb"}
+    {"tag": "C2", "name": "Tonal 1-Leg RDL", "detail": "3 × 10  ·  31 lb"}
   ]
 }

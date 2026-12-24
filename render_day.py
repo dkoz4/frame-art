@@ -23,7 +23,7 @@ S = 1200  # card width in layout units
 K = 1.5   # output pixels per layout unit
 # Text colors match render.py (weekly Frame TV schedule); background is pure black for the watch
 BG, TXT, MUT, ACC = (0, 0, 0), (236, 238, 241), (150, 156, 166), (232, 120, 60)
-TOP, STEP, SIZE = 288, 200, 84  # header height, height per exercise, text size
+TOP, STEP, SIZE = 312, 218, 92  # header height, height per exercise, text size
 ex = day.get("exercises", [])
 H = max(S, TOP + STEP * len(ex) + 20)
 img = Image.new("RGB", (int(S * K), int(H * K)), BG)
@@ -50,14 +50,14 @@ def line(y, parts, bold, size, max_w):
 
 
 dow, _, session = day["title"].partition(" ")
-line(112, [(dow + " ", ACC), (session, TXT)], True, 134, 1000)
-line(226, [(day.get("subtitle", ""), MUT)], False, 70, 1080)
+line(120, [(dow + " ", ACC), (session, TXT)], True, 146, 1080)
+line(245, [(day.get("subtitle", ""), MUT)], False, 76, 1130)
 if not ex:
     line(620, [("Rest day", TXT)], True, 110, 900)
 y = TOP + (H - 20 - TOP - STEP * len(ex)) / 2
 for e in ex:
     tag = [(e["tag"] + " ", ACC)] if e.get("tag") else []
-    line(y + STEP * 0.26, tag + [(e["name"], TXT)], True, SIZE, 1150)
-    line(y + STEP * 0.71, [(e["detail"], MUT)], False, SIZE, 1120)
+    line(y + STEP * 0.26, tag + [(e["name"], TXT)], True, SIZE, 1170)
+    line(y + STEP * 0.71, [(e["detail"], MUT)], False, SIZE, 1150)
     y += STEP
 img.save(out)
