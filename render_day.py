@@ -20,8 +20,8 @@ day = json.load(open(sys.argv[1], encoding="utf-8"))
 out = sys.argv[2] if len(sys.argv) > 2 else "workout-day.png"
 S = 1200  # layout units
 K = 1.5   # output pixels per layout unit
-# Same palette as render.py (weekly Frame TV schedule)
-BG, TXT, MUT, ACC = (18, 20, 24), (236, 238, 241), (150, 156, 166), (232, 120, 60)
+# Text colors match render.py (weekly Frame TV schedule); background is pure black for the watch
+BG, TXT, MUT, ACC = (0, 0, 0), (236, 238, 241), (150, 156, 166), (232, 120, 60)
 img = Image.new("RGB", (int(S * K), int(S * K)), BG)
 g = ImageDraw.Draw(img)
 
