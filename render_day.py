@@ -1,4 +1,4 @@
-"""Render one day's workout as a square, watch-friendly card (1200x1200 PNG).
+"""Render one day's workout as a square, watch-friendly card (1800x1800 PNG).
 
 Usage: python3 -I render_day.py day.json workout-day.png
 
@@ -18,29 +18,30 @@ from PIL import Image, ImageDraw, ImageFont
 
 day = json.load(open(sys.argv[1], encoding="utf-8"))
 out = sys.argv[2] if len(sys.argv) > 2 else "workout-day.png"
-S = 1200
+S = 1200  # layout units
+K = 1.5   # output pixels per layout unit
 TEAL, WHITE, GOLD = "#5EEAD4", "#FFFFFF", "#FCD34D"
-img = Image.new("RGB", (S, S), "#000000")
+img = Image.new("RGB", (int(S * K), int(S * K)), "#000000")
 g = ImageDraw.Draw(img)
 
 
 def font(bold, size):
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, size)
+    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, round(size * K))
 
 
 def line(y, parts, bold, size, max_w):
     """Draw coloured text parts centred on y, shrinking to fit max_w."""
     while True:
         f = font(bold, size)
-        w = sum(g.textlength(t, font=f) for t, _ in parts)
+        w = sum(g.textlength(t, font=f) for t, _ in parts) / K
         if w <= max_w or size <= 24:
             break
         size -= 2
     x = (S - w) / 2
     for t, c in parts:
-        g.text((x, y), t, font=f, fill=c, anchor="lm")
-        x += g.textlength(t, font=f)
+        g.text((x * K, y * K), t, font=f, fill=c, anchor="lm")
+        x += g.textlength(t, font=f) / K
 
 
 line(105, [(day["title"], TEAL)], True, 92, 640)
