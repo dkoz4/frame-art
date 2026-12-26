@@ -14,6 +14,10 @@ day.json:
   "exercises": [{"tag": "A1", "name": "Belt Squat", "detail": "3×8 · 165"}]
 }
 "tag" is optional.
+
+Add "split": true to put at most 4 exercises on each card, so every card is square and
+fills the whole watch screen at the full text size. With more than 4 exercises the files
+are named like workout-day-1.png and workout-day-2.png; superset pairs stay together.
 """
 import json
 import math
@@ -50,7 +54,7 @@ ex = day.get("exercises", [])
 CAP, DESC = 0.73, 0.20  # cap height and descender as a share of the font size
 
 
-def rows():
+def rows(ex):
     """Each row: (parts, relative size, gap above in font sizes)."""
     dow, _, session = day["title"].partition(" ")
     r = [([(dow + " ", ACC, True), (session, TXT, True)], 1.15, 0)]
@@ -83,16 +87,16 @@ def shrink(parts, s):
     return size
 
 
-def place(rs, H):
+def place(rs, H, squeeze=1.0):
     """Baselines if every row fits a card of height H with rounded ends, else None."""
-    height = sum((CAP * s + (gap if i else 0)) * F for i, (_, s, gap) in enumerate(rs))
+    height = sum((CAP * s + (gap * squeeze if i else 0)) * F for i, (_, s, gap) in enumerate(rs))
     free = H - 2 * (S / 2 - R) - height
     if free < 0:
         return None
     for step in sorted(range(41), key=lambda k: abs(k - 20)):  # as centred as possible
         y, bases = S / 2 - R + free * step / 40, []
         for i, (parts, s, gap) in enumerate(rs):
-            y += gap * F if i else 0
+            y += gap * squeeze * F if i else 0
             bottom = y + CAP * s * F
             far = max(S / 2 - y, bottom + DESC * 0.5 * s * F - (H - S / 2), 0)
             w = row_width(parts, s * F)
@@ -105,16 +109,39 @@ def place(rs, H):
     return None
 
 
-rs = [(p, shrink(p, s), gap) for p, s, gap in rows()]
-H = S
-while not (bases := place(rs, H)):
-    H += 8
-img = Image.new("RGB", (S, H), BG)
-g = ImageDraw.Draw(img)
-for (parts, s, _), (base, w) in zip(rs, bases):
-    x = (S - w) / 2
-    for t, c, b in parts:
-        g.text((x, base), t, font=font(b, s * F), fill=c, anchor="ls")
-        x += g.textlength(t, font=font(b, s * F))
-img.save(out)
-print(f"{len(ex)} exercises, {S}x{H}, {H / S:.2f} screens tall, text {F / 4:.0f} px on the watch")
+def draw(ex, path, split=False):
+    rs = [(p, shrink(p, s), gap) for p, s, gap in rows(ex)]
+    H, bases = S, None
+    for k in range(20, 13, -1):  # tighten the gaps a little before growing past one screen
+        bases = place(rs, S, k / 20)
+        if bases:
+            break
+    if split and not bases:  # exercise text stays full size; only the title gives way
+        for t, k in [(t, k) for t in range(22, 14, -1) for k in range(20, 9, -1)]:
+            trial = [(rs[0][0], t / 20, 0)] + rs[1:]
+            bases = place(trial, S, k / 20)
+            if bases:
+                rs = trial
+                break
+    while not bases:
+        H += 8
+        bases = place(rs, H)
+    img = Image.new("RGB", (S, H), BG)
+    pen = ImageDraw.Draw(img)
+    for (parts, s, _), (base, w) in zip(rs, bases):
+        x = (S - w) / 2
+        for t, c, b in parts:
+            pen.text((x, base), t, font=font(b, s * F), fill=c, anchor="ls")
+            x += g.textlength(t, font=font(b, s * F))
+    img.save(path)
+    print(f"{path}: {len(ex)} exercises, {S}x{H}, {H / S:.2f} screens tall, "
+          f"text {F / 4:.0f} px on the watch")
+
+
+if day.get("split") and len(ex) > 4:
+    cards = [ex[i:i + 4] for i in range(0, len(ex), 4)]
+    stem, ext = out.rsplit(".", 1)
+    for n, chunk in enumerate(cards, 1):
+        draw(chunk, f"{stem}-{n}.{ext}", split=True)
+else:
+    draw(ex, out)
