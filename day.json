@@ -1,13 +1,51 @@
 {
-  "title": "SAT UPPER",
-  "exercises": [
-    {"tag": "A1", "name": "BB Incl Bench", "detail": "3×8"},
-    {"tag": "A2", "name": "1-Arm Cable Row", "detail": "3×8 · 115"},
-    {"tag": "B1", "name": "Tonal Bench", "detail": "3×8 · 60"},
-    {"tag": "B2", "name": "Rev Pulldown", "detail": "3×8 · 150"},
-    {"tag": "C1", "name": "Tricep Dip", "detail": "3×8 · 25"},
-    {"tag": "C2", "name": "Incl DB Curl", "detail": "3×10"},
-    {"tag": "D1", "name": "Tonal Lat Raise", "detail": "3×12 · 16"},
-    {"tag": "D2", "name": "Tonal Face Pull", "detail": "3×12 · 50"}
-  ]
+ "title": "SAT UPPER",
+ "exercises": [
+  {
+   "tag": "A1",
+   "name": "Incl Bench",
+   "sets": "3×8"
+  },
+  {
+   "tag": "A2",
+   "name": "1-Arm Row",
+   "sets": "3×8",
+   "weight": "115"
+  },
+  {
+   "tag": "B1",
+   "name": "Tonal Bench",
+   "sets": "3×8",
+   "weight": "60"
+  },
+  {
+   "tag": "B2",
+   "name": "Rev Pulldn",
+   "sets": "3×8",
+   "weight": "150"
+  },
+  {
+   "tag": "C1",
+   "name": "Tricep Dip",
+   "sets": "3×8",
+   "weight": "25"
+  },
+  {
+   "tag": "C2",
+   "name": "Incl Curl",
+   "sets": "3×10"
+  },
+  {
+   "tag": "D1",
+   "name": "Lat Raise",
+   "sets": "3×12",
+   "weight": "16"
+  },
+  {
+   "tag": "D2",
+   "name": "Face Pull",
+   "sets": "3×12",
+   "weight": "50"
+  }
+ ]
 }
