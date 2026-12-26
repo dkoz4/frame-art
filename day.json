@@ -1,9 +1,13 @@
 {
-  "title": "FRI CORE",
+  "title": "SAT UPPER",
   "exercises": [
-    {"name": "Rope Crunch", "detail": "3×12 · 65"},
-    {"name": "Tonal Rot. Chop", "detail": "3×12 · 45"},
-    {"name": "Bird Dog + Row", "detail": "3×10"},
-    {"name": "Side Plank", "detail": "3×60s"}
+    {"tag": "A1", "name": "BB Incl Bench", "detail": "3×8"},
+    {"tag": "A2", "name": "1-Arm Cable Row", "detail": "3×8 · 115"},
+    {"tag": "B1", "name": "Tonal Bench", "detail": "3×8 · 60"},
+    {"tag": "B2", "name": "Rev Pulldown", "detail": "3×8 · 150"},
+    {"tag": "C1", "name": "Tricep Dip", "detail": "3×8 · 25"},
+    {"tag": "C2", "name": "Incl DB Curl", "detail": "3×10"},
+    {"tag": "D1", "name": "Tonal Lat Raise", "detail": "3×12 · 16"},
+    {"tag": "D2", "name": "Tonal Face Pull", "detail": "3×12 · 50"}
   ]
 }
