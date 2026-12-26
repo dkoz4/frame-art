@@ -41,7 +41,7 @@ def font(bold, px):
     if key not in cache:
         try:
             f = ImageFont.truetype(ROBOTO, int(px))
-            want = {b"Width": 75, b"Weight": 700 if bold else 500}
+            want = {b"Width": 100, b"Weight": 700 if bold else 500}
             f.set_variation_by_axes([want[a["name"]] for a in f.get_variation_axes()])
         except (OSError, KeyError):
             f = ImageFont.truetype(D + ("-Bold.ttf" if bold else ".ttf"), int(px))
